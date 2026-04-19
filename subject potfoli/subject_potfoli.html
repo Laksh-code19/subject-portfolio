@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windsurf Learner • Academic Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .logo-font { font-family: 'Space Grotesk', sans-serif; }
+        .nav-active { border-bottom: 3px solid #3b82f6; }
+        .card-hover { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="w-72 bg-zinc-900 border-r border-zinc-800 flex flex-col">
+            <div class="p-6 border-b border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl">🌊</div>
+                    <div>
+                        <span class="logo-font text-3xl font-semibold tracking-tighter text-white">Windsurf</span>
+                        <span class="text-blue-400 text-sm block -mt-1">Learner</span>
+                    </div>
+                </div>
+                <p class="text-xs text-zinc-500 mt-1">Your AI-powered academic flow</p>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-1">
+                <button onclick="switchTab(0)" class="tab-btn nav-active w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium hover:bg-zinc-800 transition-colors active">
+                    <i class="fa-solid fa-chart-line w-5"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="switchTab(1)" class="tab-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium hover:bg-zinc-800 transition-colors">
+                    <i class="fa-solid fa-book-open w-5"></i>
+                    <span>Subject Spotlight</span>
+                </button>
+                <button onclick="switchTab(2)" class="tab-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium hover:bg-zinc-800 transition-colors">
+                    <i class="fa-solid fa-book w-5"></i>
+                    <span>Book Reviews</span>
+                </button>
+                <button onclick="switchTab(3)" class="tab-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium hover:bg-zinc-800 transition-colors">
+                    <i class="fa-solid fa-language w-5"></i>
+                    <span>Language Journal</span>
+                </button>
+                <button onclick="switchTab(4)" class="tab-btn w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium hover:bg-zinc-800 transition-colors">
+                    <i class="fa-solid fa-calculator w-5"></i>
+                    <span>Math Challenge Log</span>
+                </button>
+            </nav>
+
+            <div class="p-6 border-t border-zinc-800">
+                <div class="text-xs text-zinc-500 mb-2">DATA SAVED LOCALLY</div>
+                <button onclick="exportData()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-xs py-2 rounded-2xl flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    Export JSON
+                </button>
+                <button onclick="clearAllData()" class="w-full mt-2 text-red-400 hover:text-red-300 text-xs py-2 rounded-2xl flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trash"></i>
+                    Reset All Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Top Bar -->
+            <div class="h-14 bg-zinc-900 border-b border-zinc-800 px-8 flex items-center justify-between">
+                <h1 id="tab-title" class="text-2xl font-semibold logo-font tracking-tight">Dashboard</h1>
+                <div class="flex items-center gap-4">
+                    <div class="text-xs bg-zinc-800 px-3 py-1 rounded-3xl flex items-center gap-2">
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                        Offline • Data saved
+                    </div>
+                    <div class="text-sm text-zinc-400">Laksh • Bengaluru</div>
+                </div>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="flex-1 overflow-auto p-8" id="content-area">
+                <!-- Dashboard -->
+                <div id="tab-0" class="tab-content">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-zinc-900 rounded-3xl p-6 card-hover">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-500">Subjects Explored</p>
+                                    <p id="dash-subjects" class="text-5xl font-semibold text-white mt-2">3</p>
+                                </div>
+                                <i class="fa-solid fa-book-open text-5xl text-blue-500 opacity-20"></i>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-3xl p-6 card-hover">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-500">Books Reviewed</p>
+                                    <p id="dash-books" class="text-5xl font-semibold text-white mt-2">12</p>
+                                </div>
+                                <i class="fa-solid fa-book text-5xl text-amber-500 opacity-20"></i>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-3xl p-6 card-hover">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-500">Vocab Words</p>
+                                    <p id="dash-vocab" class="text-5xl font-semibold text-white mt-2">47</p>
+                                </div>
+                                <i class="fa-solid fa-language text-5xl text-purple-500 opacity-20"></i>
+                            </div>
+                        </div>
+                        <div class="bg-zinc-900 rounded-3xl p-6 card-hover">
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-sm text-zinc-500">Challenges Solved</p>
+                                    <p id="dash-math" class="text-5xl font-semibold text-white mt-2">29</p>
+                                </div>
+                                <i class="fa-solid fa-calculator text-5xl text-rose-500 opacity-20"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h2 class="text-xl font-medium mb-4">Recent Activity</h2>
+                        <div id="recent-activity" class="space-y-4">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Spotlight -->
+                <div id="tab-1" class="tab-content hidden">
+                    <div class="flex gap-4 mb-6">
+                        <select id="subject-select" class="bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-3 text-sm focus:outline-none focus:border-blue-500">
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Literature">Literature</option>
+                        </select>
+                        <input id="project-title" type="text" placeholder="Project / Note title" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-2xl px-5 py-3 text-sm focus:outline-none focus:border-blue-500">
+                        <button onclick="addSubjectEntry()" class="bg-blue-600 hover:bg-blue-500 px-8 rounded-2xl font-medium">Add Discovery</button>
+                    </div>
+                    
+                    <textarea id="project-notes" rows="3" placeholder="Write your notes, discoveries, or project details here..." class="w-full bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-5 text-sm resize-none focus:outline-none focus:border-blue-500"></textarea>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-lg font-medium mb-4 flex items-center gap-2">
+                            <span>Your Deep Dives</span>
+                            <span id="subject-count" class="text-xs bg-zinc-800 px-3 py-1 rounded-3xl"></span>
+                        </h3>
+                        <div id="subject-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Book Reviews -->
+                <div id="tab-2" class="tab-content hidden">
+                    <div class="max-w-2xl mx-auto bg-zinc-900 rounded-3xl p-8">
+                        <div class="space-y-6">
+                            <input id="book-title" type="text" placeholder="Book Title" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 text-sm">
+                            <input id="book-author" type="text" placeholder="Author" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 text-sm">
+                            <textarea id="book-summary" rows="4" placeholder="Short summary &amp; your thoughts..." class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5"></textarea>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="text-sm font-medium">Your Rating</div>
+                                <div id="star-rating" class="flex text-3xl text-yellow-400 cursor-pointer">
+                                    <span onclick="setRating(1)">★</span>
+                                    <span onclick="setRating(2)">★</span>
+                                    <span onclick="setRating(3)">★</span>
+                                    <span onclick="setRating(4)">★</span>
+                                    <span onclick="setRating(5)">★</span>
+                                </div>
+                                <input id="book-rating-hidden" type="hidden" value="5">
+                            </div>
+                            
+                            <button onclick="addBookReview()" class="w-full bg-emerald-600 hover:bg-emerald-500 py-4 rounded-2xl font-semibold text-lg">Publish Review</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h3 class="text-lg font-medium mb-6">Your Library (<span id="book-count">0</span>)</h3>
+                        <div id="book-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Journal -->
+                <div id="tab-3" class="tab-content hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-zinc-900 rounded-3xl p-8">
+                            <h3 class="font-medium mb-6">Add New Entry</h3>
+                            <input id="lang-word" type="text" placeholder="Word / Phrase" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 mb-4">
+                            <input id="lang-translation" type="text" placeholder="Translation" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 mb-4">
+                            <textarea id="lang-sentence" rows="2" placeholder="Example sentence" class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 mb-6"></textarea>
+                            <button onclick="addLanguageEntry()" class="w-full bg-purple-600 hover:bg-purple-500 py-4 rounded-2xl">Save to Journal</button>
+                        </div>
+
+                        <div>
+                            <h3 class="font-medium mb-6">Vocabulary Bank (<span id="lang-count">0</span>)</h3>
+                            <div id="language-list" class="space-y-4 max-h-[500px] overflow-auto">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Math Challenge Log -->
+                <div id="tab-4" class="tab-content hidden">
+                    <div class="bg-zinc-900 rounded-3xl p-8 max-w-2xl">
+                        <div class="grid grid-cols-2 gap-6">
+                            <input id="math-puzzle" type="text" placeholder="Puzzle / Problem name" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4">
+                            <input id="math-time" type="number" placeholder="Time taken (seconds)" class="bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4">
+                        </div>
+                        <input id="math-concepts" type="text" placeholder="Concepts mastered (comma separated)" class="mt-6 w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4">
+                        
+                        <button onclick="addMathEntry()" class="mt-6 w-full bg-rose-600 hover:bg-rose-500 py-4 rounded-2xl font-semibold">Log Challenge</button>
+                    </div>
+
+                    <div class="mt-10">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-medium">Challenge History</h3>
+                            <div id="avg-time" class="text-sm text-emerald-400">Avg. time: —</div>
+                        </div>
+                        <div id="math-list" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bar -->
+            <div class="h-12 bg-zinc-900 border-t border-zinc-800 flex items-center px-8 text-xs text-zinc-500">
+                Built as a single-file demo • Open in Windsurf Editor → let Cascade improve it instantly • Data stored in your browser only
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script init
+        function initTailwind() {
+            // Already included via CDN
+        }
+
+        // Data stores
+        let data = {
+            subjects: [],
+            books: [],
+            language: [],
+            math: []
+        };
+
+        let currentRating = 5;
+
+        // Tab switching
+        function switchTab(n) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('nav-active'));
+            document.querySelectorAll('.tab-btn')[n].classList.add('nav-active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+            document.getElementById(`tab-${n}`).classList.remove('hidden');
+            
+            document.getElementById('tab-title').textContent = [
+                'Dashboard', 
+                'Subject Spotlight', 
+                'Book Reviews', 
+                'Language Journal', 
+                'Math Challenge Log'
+            ][n];
+            
+            if (n === 0) refreshDashboard();
+        }
+
+        // Load from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('windsurfLearnerData');
+            if (saved) data = JSON.parse(saved);
+            renderAll();
+        }
+
+        function saveData() {
+            localStorage.setItem('windsurfLearnerData', JSON.stringify(data));
+            renderAll();
+        }
+
+        // Render everything
+        function renderAll() {
+            renderSubjectList();
+            renderBookList();
+            renderLanguageList();
+            renderMathList();
+            refreshDashboard();
+        }
+
+        // Subject Spotlight
+        function addSubjectEntry() {
+            const subject = document.getElementById('subject-select').value;
+            const title = document.getElementById('project-title').value.trim();
+            const notes = document.getElementById('project-notes').value.trim();
+            
+            if (!title) return alert("Give your discovery a title!");
+            
+            data.subjects.push({
+                id: Date.now(),
+                subject: subject,
+                title: title,
+                notes: notes || "No additional notes",
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            document.getElementById('project-title').value = '';
+            document.getElementById('project-notes').value = '';
+        }
+
+        function renderSubjectList() {
+            const container = document.getElementById('subject-list');
+            container.innerHTML = '';
+            
+            const grouped = {};
+            data.subjects.forEach(entry => {
+                if (!grouped[entry.subject]) grouped[entry.subject] = [];
+                grouped[entry.subject].push(entry);
+            });
+            
+            Object.keys(grouped).forEach(subj => {
+                const div = document.createElement('div');
+                div.className = 'bg-zinc-900 border border-zinc-700 rounded-3xl p-6 card-hover';
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="font-semibold text-lg">${subj}</div>
+                        <div class="text-xs bg-blue-900 text-blue-300 px-3 py-1 rounded-3xl">${grouped[subj].length}</div>
+                    </div>
+                    <div class="space-y-4 max-h-80 overflow-auto">
+                        ${grouped[subj].map(entry => `
+                            <div class="bg-zinc-800 rounded-2xl p-4 text-sm">
+                                <div class="font-medium">${entry.title}</div>
+                                <div class="text-zinc-400 text-xs mt-1">${new Date(entry.date).toLocaleDateString()}</div>
+                                <div class="mt-3 text-zinc-300 line-clamp-3">${entry.notes}</div>
+                                <button onclick="deleteSubject(${entry.id})" class="text-red-400 text-xs mt-3 hover:underline">Delete</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('subject-count').textContent = data.subjects.length + ' entries';
+        }
+
+        function deleteSubject(id) {
+            if (confirm('Delete this entry?')) {
+                data.subjects = data.subjects.filter(e => e.id !== id);
+                saveData();
+            }
+        }
+
+        // Book Reviews
+        function setRating(r) {
+            currentRating = r;
+            document.getElementById('book-rating-hidden').value = r;
+            const stars = document.getElementById('star-rating').children;
+            for (let i = 0; i < stars.length; i++) {
+                stars[i].classList.toggle('text-yellow-400', i < r);
+                stars[i].classList.toggle('text-zinc-600', i >= r);
+            }
+        }
+
+        function addBookReview() {
+            const title = document.getElementById('book-title').value.trim();
+            const author = document.getElementById('book-author').value.trim();
+            const summary = document.getElementById('book-summary').value.trim();
+            
+            if (!title || !author) return alert("Title and author required!");
+            
+            data.books.push({
+                id: Date.now(),
+                title: title,
+                author: author,
+                summary: summary || "No summary added",
+                rating: parseInt(document.getElementById('book-rating-hidden').value),
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            document.getElementById('book-title').value = '';
+            document.getElementById('book-author').value = '';
+            document.getElementById('book-summary').value = '';
+            setRating(5);
+        }
+
+        function renderBookList() {
+            const container = document.getElementById('book-list');
+            container.innerHTML = '';
+            
+            data.books.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'bg-zinc-900 rounded-3xl p-6 card-hover';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="font-semibold">${book.title}</div>
+                            <div class="text-xs text-zinc-400">${book.author}</div>
+                        </div>
+                        <div class="text-3xl text-yellow-400">${'★'.repeat(book.rating)}</div>
+                    </div>
+                    <p class="mt-6 text-sm text-zinc-300 line-clamp-4">${book.summary}</p>
+                    <div class="mt-6 text-xs text-zinc-500 flex justify-between">
+                        <span>${new Date(book.date).toLocaleDateString()}</span>
+                        <span onclick="deleteBook(${book.id}); event.stopImmediatePropagation()" class="cursor-pointer hover:text-red-400">Delete</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            document.getElementById('book-count').textContent = data.books.length;
+        }
+
+        function deleteBook(id) {
+            if (confirm('Delete review?')) {
+                data.books = data.books.filter(b => b.id !== id);
+                saveData();
+            }
+        }
+
+        // Language Journal
+        function addLanguageEntry() {
+            const word = document.getElementById('lang-word').value.trim();
+            const translation = document.getElementById('lang-translation').value.trim();
+            const sentence = document.getElementById('lang-sentence').value.trim();
+            
+            if (!word) return;
+            
+            data.language.push({
+                id: Date.now(),
+                word: word,
+                translation: translation || '-',
+                sentence: sentence || '-',
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            document.getElementById('lang-word').value = '';
+            document.getElementById('lang-translation').value = '';
+            document.getElementById('lang-sentence').value = '';
+        }
+
+        function renderLanguageList() {
+            const container = document.getElementById('language-list');
+            container.innerHTML = '';
+            
+            data.language.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'bg-zinc-900 rounded-3xl p-6 card-hover';
+                div.innerHTML = `
+                    <div class="flex justify-between">
+                        <div class="font-medium text-lg">${entry.word}</div>
+                        <div class="text-emerald-400">${entry.translation}</div>
+                    </div>
+                    <div class="mt-4 italic text-sm text-zinc-300">"${entry.sentence}"</div>
+                    <div class="text-xs text-zinc-500 mt-6">${new Date(entry.date).toLocaleDateString()}</div>
+                    <button onclick="deleteLang(${entry.id})" class="mt-4 text-red-400 text-xs">Remove</button>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('lang-count').textContent = data.language.length;
+        }
+
+        function deleteLang(id) {
+            data.language = data.language.filter(l => l.id !== id);
+            saveData();
+        }
+
+        // Math Challenge Log
+        function addMathEntry() {
+            const puzzle = document.getElementById('math-puzzle').value.trim();
+            const time = parseFloat(document.getElementById('math-time').value);
+            const concepts = document.getElementById('math-concepts').value.trim();
+            
+            if (!puzzle || !time) return alert("Puzzle name and time required!");
+            
+            data.math.push({
+                id: Date.now(),
+                puzzle: puzzle,
+                timeTaken: time,
+                concepts: concepts || 'General',
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            document.getElementById('math-puzzle').value = '';
+            document.getElementById('math-time').value = '';
+            document.getElementById('math-concepts').value = '';
+        }
+
+        function renderMathList() {
+            const container = document.getElementById('math-list');
+            container.innerHTML = '';
+            
+            let totalTime = 0;
+            
+            data.math.forEach(entry => {
+                totalTime += entry.timeTaken;
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between bg-zinc-900 rounded-2xl px-6 py-5 card-hover';
+                div.innerHTML = `
+                    <div>
+                        <div class="font-medium">${entry.puzzle}</div>
+                        <div class="text-xs text-zinc-400">${entry.concepts}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-semibold text-rose-400">${entry.timeTaken}s</div>
+                        <div class="text-xs text-zinc-500">${new Date(entry.date).toLocaleDateString()}</div>
+                    </div>
+                    <button onclick="deleteMath(${entry.id})" class="ml-8 text-red-400">×</button>
+                `;
+                container.appendChild(div);
+            });
+            
+            if (data.math.length > 0) {
+                const avg = (totalTime / data.math.length).toFixed(1);
+                document.getElementById('avg-time').innerHTML = `Avg. time: <span class="font-semibold">${avg}s</span>`;
+            }
+        }
+
+        function deleteMath(id) {
+            data.math = data.math.filter(m => m.id !== id);
+            saveData();
+        }
+
+        // Dashboard
+        function refreshDashboard() {
+            document.getElementById('dash-subjects').textContent = data.subjects.length;
+            document.getElementById('dash-books').textContent = data.books.length;
+            document.getElementById('dash-vocab').textContent = data.language.length;
+            document.getElementById('dash-math').textContent = data.math.length;
+            
+            // Recent activity
+            const recentContainer = document.getElementById('recent-activity');
+            recentContainer.innerHTML = '';
+            
+            const allEntries = [
+                ...data.subjects.map(s => ({type: 'subject', ...s})),
+                ...data.books.map(b => ({type: 'book', ...b})),
+                ...data.language.map(l => ({type: 'lang', ...l})),
+                ...data.math.map(m => ({type: 'math', ...m}))
+            ].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            
+            allEntries.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'bg-zinc-900 rounded-3xl p-5 flex gap-4 items-start';
+                
+                let icon = '';
+                if (entry.type === 'subject') icon = '📖';
+                else if (entry.type === 'book') icon = '📚';
+                else if (entry.type === 'lang') icon = '🗣️';
+                else icon = '🧮';
+                
+                div.innerHTML = `
+                    <div class="text-3xl">${icon}</div>
+                    <div class="flex-1">
+                        <div class="text-sm">${entry.title || entry.word || entry.puzzle}</div>
+                        <div class="text-xs text-zinc-500">${new Date(entry.date).toLocaleString()}</div>
+                    </div>
+                `;
+                recentContainer.appendChild(div);
+            });
+        }
+
+        // Export & Clear
+        function exportData() {
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'windsurf-learner-backup.json';
+            a.click();
+        }
+
+        function clearAllData() {
+            if (confirm('Delete ALL data forever?')) {
+                data = { subjects: [], books: [], language: [], math: [] };
+                localStorage.removeItem('windsurfLearnerData');
+                renderAll();
+            }
+        }
+
+        // Keyboard shortcuts for Windsurf vibe
+        document.addEventListener('keydown', e => {
+            if (e.metaKey && e.key === 'k') {
+                e.preventDefault();
+                const search = prompt("Quick jump to tab (0-4):");
+                if (search !== null) switchTab(parseInt(search));
+            }
+        });
+
+        // Initialize
+        window.onload = () => {
+            initTailwind();
+            loadData();
+            switchTab(0);
+            
+            // Demo data if empty
+            if (data.subjects.length === 0 && data.books.length === 0) {
+                data.subjects = [
+                    {id: 1, subject: "Mathematics", title: "Fibonacci Spiral Project", notes: "Discovered golden ratio appears in nature!", date: "2026-03-01T10:00:00Z"}
+                ];
+                data.books = [
+                    {id: 2, title: "Sapiens", author: "Yuval Noah Harari", summary: "Mind-blowing history of humanity.", rating: 5, date: "2026-02-15T10:00:00Z"}
+                ];
+                saveData();
+            }
+        };
+    </script>
+</body>
+</html>

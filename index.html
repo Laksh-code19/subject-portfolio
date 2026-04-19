@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning & Academic Portfolio</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+          --color-primary: 99, 102, 241;
+          --color-primary-dark: 79, 70, 229;
+          --color-secondary: 236, 72, 153;
+          --color-success: 34, 197, 94;
+          --color-warning: 251, 146, 60;
+          --color-error: 239, 68, 68;
+          --color-info: 59, 130, 246;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+            sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+          color: #1f2937;
+        }
+
+        #root {
+          min-height: 100vh;
+        }
+
+        .glass-effect {
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-hover {
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-primary {
+          background: linear-gradient(to right, rgb(99 102 241), rgb(147 51 234));
+          color: white;
+          font-weight: 500;
+          padding: 0.625rem 1.25rem;
+          border-radius: 0.5rem;
+          transition: all 0.2s;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+          border: none;
+          cursor: pointer;
+        }
+
+        .btn-primary:hover {
+          background: linear-gradient(to right, rgb(79 70 229), rgb(126 34 206));
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+          transform: translateY(-0.125rem);
+        }
+
+        .btn-secondary {
+          background: white;
+          color: rgb(55 65 81);
+          font-weight: 500;
+          padding: 0.625rem 1.25rem;
+          border-radius: 0.5rem;
+          transition: all 0.2s;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+          border: 1px solid rgb(209 213 219);
+          cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+          background: rgb(249 250 251);
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-field {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid rgb(229 231 235);
+          border-radius: 0.5rem;
+          transition: all 0.2s;
+          background: white;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .input-field:focus {
+          outline: none;
+          border-color: rgb(99 102 241);
+          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          border-color: transparent;
+        }
+
+        .textarea-field {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid rgb(229 231 235);
+          border-radius: 0.5rem;
+          transition: all 0.2s;
+          background: white;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+          resize: none;
+        }
+
+        .textarea-field:focus {
+          outline: none;
+          border-color: rgb(99 102 241);
+          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          border-color: transparent;
+        }
+
+        .select-field {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid rgb(229 231 235);
+          border-radius: 0.5rem;
+          transition: all 0.2s;
+          background: white;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .select-field:focus {
+          outline: none;
+          border-color: rgb(99 102 241);
+          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+          border-color: transparent;
+        }
+
+        .card {
+          background: white;
+          border-radius: 0.75rem;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+          border: 1px solid rgb(243 244 246);
+          overflow: hidden;
+        }
+
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          padding: 0.25rem 0.625rem;
+          border-radius: 9999px;
+          font-size: 0.75rem;
+          font-weight: 500;
+        }
+
+        .badge-primary {
+          background: rgb(224 231 255);
+          color: rgb(67 56 202);
+        }
+
+        .badge-success {
+          background: rgb(220 252 231);
+          color: rgb(21 128 61);
+        }
+
+        .badge-warning {
+          background: rgb(254 240 138);
+          color: rgb(146 64 14);
+        }
+
+        .badge-danger {
+          background: rgb(254 202 202);
+          color: rgb(185 28 28);
+        }
+
+        .badge-info {
+          background: rgb(219 234 254);
+          color: rgb(29 78 216);
+        }
+
+        .badge-purple {
+          background: rgb(233 213 255);
+          color: rgb(109 40 217);
+        }
+
+        .badge-pink {
+          background: rgb(252 231 243);
+          color: rgb(190 18 60);
+        }
+
+        .text-gradient {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .nav-link {
+          display: flex;
+          align-items: center;
+          space-x: 0.5rem;
+          padding: 0.625rem 1rem;
+          border-radius: 0.5rem;
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: rgb(75 85 99);
+          transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+          color: rgb(79 70 229);
+          background: rgb(238 242 255);
+        }
+
+        .nav-link.active {
+          color: rgb(79 70 229);
+          background: rgb(238 242 255);
+        }
+
+        .fade-in {
+          animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+          animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+          from { transform: translateX(-20px); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+
+        button {
+          outline: none;
+        }
+
+        button:focus {
+          box-shadow: 0 0 0 2px rgb(99 102 241);
+        }
+
+        .empty-state {
+          text-align: center;
+          padding: 3rem 1.5rem;
+        }
+
+        .empty-state-icon {
+          width: 4rem;
+          height: 4rem;
+          color: rgb(209 213 219);
+          margin: 0 auto 1rem;
+        }
+
+        .empty-state-title {
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: rgb(75 85 99);
+          margin-bottom: 0.5rem;
+        }
+
+        .empty-state-text {
+          color: rgb(107 114 128);
+          margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { BrowserRouter, Routes, Route, Link, useLocation } = ReactRouterDOM;
+        const { Brain, Home, BookOpen, Languages, Calculator, Plus, Sparkles, Trash2, Edit, Save, X, Calendar, Lightbulb, Volume2, Mic, TrendingUp, Globe, Award, Target, Clock, Star } = Lucide;
+
+        // Simple data storage using localStorage
+        const useLocalStorage = (key, initialValue) => {
+            const [storedValue, setStoredValue] = useState(() => {
+                try {
+                    const item = window.localStorage.getItem(key);
+                    return item ? JSON.parse(item) : initialValue;
+                } catch (error) {
+                    console.log(error);
+                    return initialValue;
+                }
+            });
+
+            const setValue = (value) => {
+                try {
+                    const valueToStore = value instanceof Function ? value(storedValue) : value;
+                    setStoredValue(valueToStore);
+                    window.localStorage.setItem(key, JSON.stringify(valueToStore));
+                } catch (error) {
+                    console.log(error);
+                }
+            };
+
+            return [storedValue, setValue];
+        };
+
+        function Navigation() {
+            const location = useLocation();
+            
+            const navItems = [
+                { path: '/', label: 'Home', icon: Home },
+                { path: '/subject-spotlight', label: 'Subjects', icon: BookOpen },
+                { path: '/book-reviews', label: 'Books', icon: BookOpen },
+                { path: '/language-journal', label: 'Language', icon: Languages },
+                { path: '/math-challenges', label: 'Math', icon: Calculator },
+            ];
+
+            return (
+                <nav className="glass-effect sticky top-0 z-50 border-b border-white/20">
+                    <div style={{maxWidth: '80rem', margin: '0 auto', padding: '0 1rem'}}>
+                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '4rem'}}>
+                            <Link to="/" style={{display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none'}}>
+                                <div style={{padding: '0.5rem', background: 'linear-gradient(to bottom right, rgb(99 102 241), rgb(147 51 234))', borderRadius: '0.75rem', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'}}>
+                                    <Brain style={{width: '1.5rem', height: '1.5rem', color: 'white'}} />
+                                </div>
+                                <div>
+                                    <span style={{fontSize: '1.25rem', fontWeight: 'bold', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>Learning Portfolio</span>
+                                    <div style={{fontSize: '0.75rem', color: rgb(107 114 128)}}>Track your educational journey</div>
+                                </div>
+                            </Link>
+
+                            <div style={{display: 'flex', alignItems: 'center', gap: '0.25rem'}}>
+                                {navItems.map((item) => {
+                                    const Icon = item.icon;
+                                    const isActive = location.pathname === item.path;
+                                    
+                                    return (
+                                        <Link
+                                            key={item.path}
+                                            to={item.path}
+                                            className={`nav-link ${isActive ? 'active' : ''}`}
+                                            style={{textDecoration: 'none'}}
+                                        >
+                                            <Icon style={{width: '1rem', height: '1rem'}} />
+                                            <span>{item.label}</span>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+        }
+
+        function HomePage() {
+            const features = [
+                {
+                    icon: BookOpen,
+                    title: 'Subject Spotlight',
+                    description: 'Deep dive into your favorite subjects with projects and discoveries',
+                    color: 'linear-gradient(to bottom right, rgb(59 130 246), rgb(79 70 229))',
+                    path: '/subject-spotlight'
+                },
+                {
+                    icon: BookOpen,
+                    title: 'Book Reviews',
+                    description: 'Rate and review every book you read',
+                    color: 'linear-gradient(to bottom right, rgb(34 197 94), rgb(16 185 129))',
+                    path: '/book-reviews'
+                },
+                {
+                    icon: Languages,
+                    title: 'Language Learning',
+                    description: 'Document your language learning progress',
+                    color: 'linear-gradient(to bottom right, rgb(147 51 234), rgb(236 72 153))',
+                    path: '/language-journal'
+                },
+                {
+                    icon: Calculator,
+                    title: 'Math Challenges',
+                    description: 'Track puzzles solved and concepts mastered',
+                    color: 'linear-gradient(to bottom right, rgb(251 146 60), rgb(239 68 68))',
+                    path: '/math-challenges'
+                }
+            ];
+
+            return (
+                <div style={{padding: '2rem 0', gap: '3rem', display: 'flex', flexDirection: 'column'}} className="fade-in">
+                    <div style={{textAlign: 'center', padding: '3rem 0'}}>
+                        <div style={{display: 'flex', justifyContent: 'center', marginBottom: '1.5rem'}}>
+                            <div style={{padding: '1rem', background: 'linear-gradient(to bottom right, rgb(99 102 241), rgb(147 51 234))', borderRadius: '1rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'}}>
+                                <Brain style={{width: '3rem', height: '3rem', color: 'white'}} />
+                            </div>
+                        </div>
+                        <h1 style={{fontSize: '3rem', fontWeight: 'bold', margin: '0 0 1.5rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                            Learning & Academic Portfolio
+                        </h1>
+                        <p style={{fontSize: '1.25rem', color: rgb(75 85 99), maxWidth: '48rem', margin: '0 auto', lineHeight: '1.75rem'}}>
+                            Track your educational journey with subject spotlights, book reviews, 
+                            language learning progress, and math challenges.
+                        </p>
+                        <div style={{display: 'flex', justifyContent: 'center', marginTop: '2rem'}}>
+                            <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem', color: rgb(107 114 128)}}>
+                                <Sparkles style={{width: '1rem', height: '1rem'}} />
+                                <span>Organize • Track • Improve</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(16rem, 1fr))', gap: '1.5rem'}}>
+                        {features.map((feature, index) => {
+                            const Icon = feature.icon;
+                            return (
+                                <Link
+                                    key={feature.title}
+                                    to={feature.path}
+                                    style={{textDecoration: 'none'}}
+                                >
+                                    <div className="card card-hover" style={{padding: '1.5rem', height: '100%', background: `linear-gradient(to bottom right, ${feature.color.replace('rgb', 'rgba').replace(')', ', 0.1)}`)}}>
+                                        <div style={{display: 'inline-flex', padding: '0.75rem', borderRadius: '0.75rem', background: feature.color, marginBottom: '1rem'}} className="group-hover:scale-110 transition-transform">
+                                            <Icon style={{width: '1.5rem', height: '1.5rem', color: 'white'}} />
+                                        </div>
+                                        <h3 style={{fontSize: '1.25rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '0.75rem'}}>
+                                            {feature.title}
+                                        </h3>
+                                        <p style={{color: rgb(75 85 99), lineHeight: '1.625rem'}}>
+                                            {feature.description}
+                                        </p>
+                                        <div style={{display: 'flex', alignItems: 'center', fontSize: '0.875rem', fontWeight: 500, color: rgb(79 70 229), marginTop: '1rem'}}>
+                                            <span>Get Started</span>
+                                            <svg style={{width: '1rem', height: '1rem', marginLeft: '0.25rem'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </Link>
+                            );
+                        })}
+                    </div>
+
+                    <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}}>
+                        <h2 style={{fontSize: '1.5rem', fontWeight: 'bold', textAlign: 'center', marginBottom: '2rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                            Start Your Learning Journey Today
+                        </h2>
+                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(8rem, 1fr))', gap: '1.5rem'}}>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(79 70 229), marginBottom: '0.5rem'}}>∞</div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Unlimited Subjects</div>
+                            </div>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(34 197 94), marginBottom: '0.5rem'}}>⭐</div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>5-Star Ratings</div>
+                            </div>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(147 51 234), marginBottom: '0.5rem'}}>🌍</div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>12+ Languages</div>
+                            </div>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(251 146 60), marginBottom: '0.5rem'}}>📊</div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Progress Tracking</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function SubjectSpotlight() {
+            const [subjects, setSubjects] = useLocalStorage('subjectSpotlight', []);
+            const [selectedSubject, setSelectedSubject] = useState(null);
+            const [showAddSubject, setShowAddSubject] = useState(false);
+            const [newSubject, setNewSubject] = useState({ name: '', category: 'history' });
+
+            const addSubject = () => {
+                if (newSubject.name.trim()) {
+                    const subject = {
+                        id: Date.now(),
+                        name: newSubject.name,
+                        category: newSubject.category,
+                        projects: [],
+                        notes: [],
+                        discoveries: [],
+                        createdAt: new Date().toISOString()
+                    };
+                    setSubjects([...subjects, subject]);
+                    setNewSubject({ name: '', category: 'history' });
+                    setShowAddSubject(false);
+                }
+            };
+
+            const deleteSubject = (id) => {
+                setSubjects(subjects.filter(s => s.id !== id));
+                if (selectedSubject?.id === id) {
+                    setSelectedSubject(null);
+                }
+            };
+
+            const getCategoryColor = (category) => {
+                const colors = {
+                    history: 'badge-warning',
+                    science: 'badge-info',
+                    math: 'badge-success'
+                };
+                return colors[category] || 'badge-primary';
+            };
+
+            const getCategoryIcon = (category) => {
+                const icons = {
+                    history: '📚',
+                    science: '🔬',
+                    math: '🔢'
+                };
+                return icons[category] || '📖';
+            };
+
+            return (
+                <div style={{padding: '2rem 0', gap: '2rem', display: 'flex', flexDirection: 'column'}} className="fade-in">
+                    <div style={{display: 'flex', flexDirection: 'column', gap: '1rem'}}>
+                        <div>
+                            <h1 style={{fontSize: '2.5rem', fontWeight: 'bold', margin: '0 0 0.5rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                                Subject Spotlight Portfolio
+                            </h1>
+                            <p style={{color: rgb(75 85 99)}}>Deep dive into your favorite subjects with projects and discoveries</p>
+                        </div>
+                        <button
+                            onClick={() => setShowAddSubject(true)}
+                            className="btn-primary"
+                            style={{display: 'flex', alignItems: 'center', gap: '0.5rem', width: 'fit-content'}}
+                        >
+                            <Plus style={{width: '1.25rem', height: '1.25rem'}} />
+                            <span>Add Subject</span>
+                        </button>
+                    </div>
+
+                    {showAddSubject && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}} className="slide-in">
+                            <h3 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1.5rem'}}>Add New Subject</h3>
+                            <div style={{display: 'flex', flexDirection: 'column', gap: '1.5rem'}}>
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Subject name</label>
+                                    <input
+                                        type="text"
+                                        placeholder="Enter subject name..."
+                                        value={newSubject.name}
+                                        onChange={(e) => setNewSubject({ ...newSubject, name: e.target.value })}
+                                        className="input-field"
+                                    />
+                                </div>
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Category</label>
+                                    <select
+                                        value={newSubject.category}
+                                        onChange={(e) => setNewSubject({ ...newSubject, category: e.target.value })}
+                                        className="select-field"
+                                    >
+                                        <option value="history">History</option>
+                                        <option value="science">Science</option>
+                                        <option value="math">Math</option>
+                                    </select>
+                                </div>
+                                <div style={{display: 'flex', gap: '0.75rem'}}>
+                                    <button onClick={addSubject} className="btn-primary">Add Subject</button>
+                                    <button onClick={() => setShowAddSubject(false)} className="btn-secondary">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    <div style={{display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1.5rem'}}>
+                        <div>
+                            <h2 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1.5rem'}}>Your Subjects</h2>
+                            <div style={{display: 'flex', flexDirection: 'column', gap: '0.75rem'}}>
+                                {subjects.map(subject => (
+                                    <div
+                                        key={subject.id}
+                                        className={`card card-hover cursor-pointer ${selectedSubject?.id === subject.id ? 'ring-2 ring-indigo-500' : ''}`}
+                                        style={{background: selectedSubject?.id === subject.id ? 'linear-gradient(to bottom right, rgb(238 242 255), rgb(237 233 254))' : 'white'}}
+                                        onClick={() => setSelectedSubject(subject)}
+                                    >
+                                        <div style={{padding: '1.5rem'}}>
+                                            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
+                                                <div style={{flex: 1}}>
+                                                    <div style={{display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem'}}>
+                                                        <span style={{fontSize: '1.875rem'}}>{getCategoryIcon(subject.category)}</span>
+                                                        <h3 style={{fontSize: '1.125rem', fontWeight: 600, color: rgb(17 24 39)}}>{subject.name}</h3>
+                                                    </div>
+                                                    <span className={`badge ${getCategoryColor(subject.category)}`}>
+                                                        {subject.category}
+                                                    </span>
+                                                    <div style={{marginTop: '0.75rem', fontSize: '0.875rem', color: rgb(107 114 128)}}>
+                                                        {subject.projects.length} projects • {subject.notes.length} notes • {subject.discoveries.length} discoveries
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        deleteSubject(subject.id);
+                                                    }}
+                                                    style={{color: rgb(248 113 113), padding: '0.25rem'}}
+                                                    className="hover:text-red-600 transition-colors"
+                                                >
+                                                    <Trash2 style={{width: '1.25rem', height: '1.25rem'}} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div>
+                            {selectedSubject ? (
+                                <div style={{display: 'flex', flexDirection: 'column', gap: '2rem'}} className="slide-in">
+                                    <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}}>
+                                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem'}}>
+                                            <div>
+                                                <h2 style={{fontSize: '1.875rem', fontWeight: 'bold', margin: '0 0 0.75rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                                                    {selectedSubject.name}
+                                                </h2>
+                                                <span className={`badge ${getCategoryColor(selectedSubject.category)}`}>
+                                                    {selectedSubject.category}
+                                                </span>
+                                            </div>
+                                            <div style={{textAlign: 'right', fontSize: '0.875rem', color: rgb(107 114 128)}}>
+                                                <div>Created {new Date(selectedSubject.createdAt).toLocaleDateString()}</div>
+                                            </div>
+                                        </div>
+
+                                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem'}}>
+                                            <div className="card" style={{textAlign: 'center', padding: '1.5rem'}}>
+                                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(79 70 229), marginBottom: '0.5rem'}}>
+                                                    {selectedSubject.projects.length}
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Projects</div>
+                                            </div>
+                                            <div className="card" style={{textAlign: 'center', padding: '1.5rem'}}>
+                                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(34 197 94), marginBottom: '0.5rem'}}>
+                                                    {selectedSubject.notes.length}
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Notes</div>
+                                            </div>
+                                            <div className="card" style={{textAlign: 'center', padding: '1.5rem'}}>
+                                                <div style={{fontSize: '1.875rem', fontWeight: 'bold', color: rgb(147 51 234), marginBottom: '0.5rem'}}>
+                                                    {selectedSubject.discoveries.length}
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Discoveries</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="glass-effect" style={{borderRadius: '1rem', padding: '3rem', textAlign: 'center'}}>
+                                    <BookOpen style={{width: '5rem', height: '5rem', color: rgb(209 213 219), margin: '0 auto 1.5rem'}} />
+                                    <h3 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(75 85 99), marginBottom: '0.75rem'}}>Select a Subject</h3>
+                                    <p style={{color: rgb(107 114 128), maxWidth: '20rem', margin: '0 auto'}}>
+                                        Choose a subject from the left to view and edit its details
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function BookReviewCollection() {
+            const [books, setBooks] = useLocalStorage('bookReviews', []);
+            const [showAddBook, setShowAddBook] = useState(false);
+            const [newBook, setNewBook] = useState({
+                title: '',
+                author: '',
+                rating: 5,
+                summary: '',
+                review: '',
+                genre: 'fiction'
+            });
+
+            const addBook = () => {
+                if (newBook.title.trim() && newBook.author.trim()) {
+                    const book = {
+                        id: Date.now(),
+                        ...newBook,
+                        createdAt: new Date().toISOString()
+                    };
+                    setBooks([...books, book]);
+                    setNewBook({
+                        title: '',
+                        author: '',
+                        rating: 5,
+                        summary: '',
+                        review: '',
+                        genre: 'fiction'
+                    });
+                    setShowAddBook(false);
+                }
+            };
+
+            const deleteBook = (bookId) => {
+                setBooks(books.filter(book => book.id !== bookId));
+            };
+
+            const getGenreColor = (genre) => {
+                const colors = {
+                    fiction: 'badge-purple',
+                    'non-fiction': 'badge-info',
+                    biography: 'badge-success',
+                    science: 'badge-warning',
+                    history: 'badge-danger',
+                    'self-help': 'badge-pink',
+                    fantasy: 'badge-primary',
+                    mystery: '',
+                    romance: 'badge-danger',
+                    thriller: 'badge-warning'
+                };
+                return colors[genre] || 'badge-primary';
+            };
+
+            const StarRating = ({ rating, onChange, readonly = false }) => {
+                return (
+                    <div style={{display: 'flex', gap: '0.25rem'}}>
+                        {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                                key={star}
+                                onClick={() => !readonly && onChange(star)}
+                                style={{cursor: readonly ? 'default' : 'pointer', background: 'none', border: 'none', padding: 0}}
+                                disabled={readonly}
+                            >
+                                <Star
+                                    style={{
+                                        width: '1.25rem',
+                                        height: '1.25rem',
+                                        color: star <= rating ? 'rgb(251 191 36)' : 'rgb(209 213 219)'
+                                    }}
+                                    fill={star <= rating ? 'currentColor' : 'none'}
+                                />
+                            </button>
+                        ))}
+                    </div>
+                );
+            };
+
+            return (
+                <div style={{padding: '2rem 0', gap: '2rem', display: 'flex', flexDirection: 'column'}} className="fade-in">
+                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                        <div>
+                            <h1 style={{fontSize: '2.5rem', fontWeight: 'bold', margin: '0 0 0.5rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                                Book Review Collection
+                            </h1>
+                            <p style={{color: rgb(75 85 99)}}>Rate and review every book you read</p>
+                        </div>
+                        <button
+                            onClick={() => setShowAddBook(true)}
+                            className="btn-primary"
+                            style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}
+                        >
+                            <Plus style={{width: '1.25rem', height: '1.25rem'}} />
+                            <span>Add Book</span>
+                        </button>
+                    </div>
+
+                    {showAddBook && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}} className="slide-in">
+                            <h3 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1.5rem'}}>Add New Book</h3>
+                            <div style={{display: 'flex', flexDirection: 'column', gap: '1.5rem'}}>
+                                <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem'}}>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Title *</label>
+                                        <input
+                                            type="text"
+                                            required
+                                            value={newBook.title}
+                                            onChange={(e) => setNewBook({ ...newBook, title: e.target.value })}
+                                            className="input-field"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Author *</label>
+                                        <input
+                                            type="text"
+                                            required
+                                            value={newBook.author}
+                                            onChange={(e) => setNewBook({ ...newBook, author: e.target.value })}
+                                            className="input-field"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem'}}>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Genre</label>
+                                        <select
+                                            value={newBook.genre}
+                                            onChange={(e) => setNewBook({ ...newBook, genre: e.target.value })}
+                                            className="select-field"
+                                        >
+                                            <option value="fiction">Fiction</option>
+                                            <option value="non-fiction">Non-Fiction</option>
+                                            <option value="biography">Biography</option>
+                                            <option value="science">Science</option>
+                                            <option value="history">History</option>
+                                            <option value="self-help">Self-Help</option>
+                                            <option value="fantasy">Fantasy</option>
+                                            <option value="mystery">Mystery</option>
+                                            <option value="romance">Romance</option>
+                                            <option value="thriller">Thriller</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Rating</label>
+                                    <StarRating
+                                        rating={newBook.rating}
+                                        onChange={(rating) => setNewBook({ ...newBook, rating })}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Summary</label>
+                                    <textarea
+                                        value={newBook.summary}
+                                        onChange={(e) => setNewBook({ ...newBook, summary: e.target.value })}
+                                        placeholder="Brief summary of the book..."
+                                        className="textarea-field"
+                                        rows="3"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Your Review</label>
+                                    <textarea
+                                        value={newBook.review}
+                                        onChange={(e) => setNewBook({ ...newBook, review: e.target.value })}
+                                        placeholder="Your thoughts and opinions about the book..."
+                                        className="textarea-field"
+                                        rows="4"
+                                    />
+                                </div>
+
+                                <div style={{display: 'flex', gap: '0.75rem'}}>
+                                    <button onClick={addBook} className="btn-primary">Add Book</button>
+                                    <button onClick={() => setShowAddBook(false)} className="btn-secondary">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))', gap: '1.5rem'}}>
+                        {books.map(book => (
+                            <div key={book.id} className="card card-hover">
+                                <div style={{padding: '1.5rem'}}>
+                                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem'}}>
+                                        <div style={{flex: 1}}>
+                                            <h3 style={{fontSize: '1.25rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '0.25rem'}}>{book.title}</h3>
+                                            <p style={{color: rgb(75 85 99), marginBottom: '0.5rem'}}>by {book.author}</p>
+                                            <div style={{display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem'}}>
+                                                <span className={`badge ${getGenreColor(book.genre)}`}>
+                                                    {book.genre}
+                                                </span>
+                                                <StarRating rating={book.rating} readonly />
+                                            </div>
+                                        </div>
+                                        <button
+                                            onClick={() => deleteBook(book.id)}
+                                            style={{color: rgb(239 68 68)}}
+                                            className="hover:text-red-700"
+                                        >
+                                            <Trash2 style={{width: '1rem', height: '1rem'}} />
+                                        </button>
+                                    </div>
+
+                                    {book.summary && (
+                                        <div style={{marginBottom: '0.75rem'}}>
+                                            <h4 style={{fontWeight: 600, color: rgb(31 41 55), marginBottom: '0.25rem'}}>Summary</h4>
+                                            <p style={{color: rgb(75 85 99), fontSize: '0.875rem'}}>{book.summary}</p>
+                                        </div>
+                                    )}
+
+                                    {book.review && (
+                                        <div style={{marginBottom: '0.75rem'}}>
+                                            <h4 style={{fontWeight: 600, color: rgb(31 41 55), marginBottom: '0.25rem'}}>Review</h4>
+                                            <p style={{color: rgb(75 85 99), fontSize: '0.875rem'}}>{book.review}</p>
+                                        </div>
+                                    )}
+
+                                    <div style={{fontSize: '0.75rem', color: rgb(107 114 128), marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgb(243 244 246)'}}>
+                                        Added {new Date(book.createdAt).toLocaleDateString()}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {books.length === 0 && !showAddBook && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '3rem', textAlign: 'center'}}>
+                            <BookOpen style={{width: '4rem', height: '4rem', color: rgb(209 213 219), margin: '0 auto 1rem'}} />
+                            <h3 style={{fontSize: '1.25rem', fontWeight: 600, color: rgb(75 85 99), marginBottom: '0.5rem'}}>No Books Yet</h3>
+                            <p style={{color: rgb(107 114 128), marginBottom: '1rem'}}>Start building your book review collection!</p>
+                            <button
+                                onClick={() => setShowAddBook(true)}
+                                className="btn-primary"
+                            >
+                                Add Your First Book
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function LanguageLearningJournal() {
+            const [languages, setLanguages] = useLocalStorage('languageJournal', []);
+            const [selectedLanguage, setSelectedLanguage] = useState(null);
+            const [showAddLanguage, setShowAddLanguage] = useState(false);
+            const [newLanguage, setNewLanguage] = useState({ name: '', code: 'es' });
+
+            const addLanguage = () => {
+                if (newLanguage.name.trim()) {
+                    const language = {
+                        id: Date.now(),
+                        name: newLanguage.name,
+                        code: newLanguage.code,
+                        vocabulary: [],
+                        sentences: [],
+                        recordings: [],
+                        progress: {
+                            wordsLearned: 0,
+                            sentencesPracticed: 0,
+                            recordingsMade: 0,
+                            studyStreak: 0,
+                            lastStudyDate: null
+                        },
+                        createdAt: new Date().toISOString()
+                    };
+                    setLanguages([...languages, language]);
+                    setNewLanguage({ name: '', code: 'es' });
+                    setShowAddLanguage(false);
+                }
+            };
+
+            const deleteLanguage = (id) => {
+                setLanguages(languages.filter(l => l.id !== id));
+                if (selectedLanguage?.id === id) {
+                    setSelectedLanguage(null);
+                }
+            };
+
+            const getLanguageFlag = (code) => {
+                const flags = {
+                    es: '🇪🇸',
+                    fr: '🇫🇷',
+                    de: '🇩🇪',
+                    it: '🇮🇹',
+                    pt: '🇵🇹',
+                    ja: '🇯🇵',
+                    ko: '🇰🇷',
+                    zh: '🇨🇳',
+                    ru: '🇷🇺',
+                    ar: '🇸🇦',
+                    hi: '🇮🇳',
+                    en: '🇬🇧'
+                };
+                return flags[code] || '🌍';
+            };
+
+            return (
+                <div style={{padding: '2rem 0', gap: '2rem', display: 'flex', flexDirection: 'column'}} className="fade-in">
+                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                        <div>
+                            <h1 style={{fontSize: '2.5rem', fontWeight: 'bold', margin: '0 0 0.5rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                                Language Learning Journal
+                            </h1>
+                            <p style={{color: rgb(75 85 99)}}>Document your language learning progress</p>
+                        </div>
+                        <button
+                            onClick={() => setShowAddLanguage(true)}
+                            className="btn-primary"
+                            style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}
+                        >
+                            <Plus style={{width: '1.25rem', height: '1.25rem'}} />
+                            <span>Add Language</span>
+                        </button>
+                    </div>
+
+                    {showAddLanguage && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}} className="slide-in">
+                            <h3 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1.5rem'}}>Add New Language</h3>
+                            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem'}}>
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Language name</label>
+                                    <input
+                                        type="text"
+                                        value={newLanguage.name}
+                                        onChange={(e) => setNewLanguage({ ...newLanguage, name: e.target.value })}
+                                        className="input-field"
+                                    />
+                                </div>
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Language</label>
+                                    <select
+                                        value={newLanguage.code}
+                                        onChange={(e) => setNewLanguage({ ...newLanguage, code: e.target.value })}
+                                        className="select-field"
+                                    >
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="it">Italian</option>
+                                        <option value="pt">Portuguese</option>
+                                        <option value="ja">Japanese</option>
+                                        <option value="ko">Korean</option>
+                                        <option value="zh">Chinese</option>
+                                        <option value="ru">Russian</option>
+                                        <option value="ar">Arabic</option>
+                                        <option value="hi">Hindi</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style={{display: 'flex', gap: '0.75rem'}}>
+                                <button onClick={addLanguage} className="btn-primary">Add Language</button>
+                                <button onClick={() => setShowAddLanguage(false)} className="btn-secondary">Cancel</button>
+                            </div>
+                        </div>
+                    )}
+
+                    <div style={{display: 'grid', gridTemplateColumns: '1fr 3fr', gap: '1.5rem'}}>
+                        <div>
+                            <h2 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1.5rem'}}>Your Languages</h2>
+                            <div style={{display: 'flex', flexDirection: 'column', gap: '0.75rem'}}>
+                                {languages.map(language => (
+                                    <div
+                                        key={language.id}
+                                        className={`card card-hover cursor-pointer ${selectedLanguage?.id === language.id ? 'ring-2 ring-indigo-500' : ''}`}
+                                        style={{background: selectedLanguage?.id === language.id ? 'linear-gradient(to bottom right, rgb(238 242 255), rgb(237 233 254))' : 'white'}}
+                                        onClick={() => setSelectedLanguage(language)}
+                                    >
+                                        <div style={{padding: '1.5rem'}}>
+                                            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start'}}>
+                                                <div style={{flex: 1}}>
+                                                    <div style={{display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem'}}>
+                                                        <span style={{fontSize: '1.875rem'}}>{getLanguageFlag(language.code)}</span>
+                                                        <h3 style={{fontSize: '1.125rem', fontWeight: 600, color: rgb(17 24 39)}}>{language.name}</h3>
+                                                    </div>
+                                                    <div style={{fontSize: '0.75rem', color: rgb(107 114 128), display: 'flex', flexDirection: 'column', gap: '0.25rem'}}>
+                                                        <div>📚 {language.progress.wordsLearned} words</div>
+                                                        <div>💬 {language.progress.sentencesPracticed} sentences</div>
+                                                        <div>🎙️ {language.progress.recordingsMade} recordings</div>
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        deleteLanguage(language.id);
+                                                    }}
+                                                    style={{color: rgb(248 113 113), padding: '0.25rem'}}
+                                                    className="hover:text-red-600 transition-colors"
+                                                >
+                                                    <Trash2 style={{width: '1.25rem', height: '1.25rem'}} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div>
+                            {selectedLanguage ? (
+                                <div style={{display: 'flex', flexDirection: 'column', gap: '2rem'}} className="slide-in">
+                                    <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}}>
+                                        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem'}}>
+                                            <div style={{display: 'flex', alignItems: 'center', gap: '0.75rem'}}>
+                                                <span style={{fontSize: '2rem'}}>{getLanguageFlag(selectedLanguage.code)}</span>
+                                                <div>
+                                                    <h2 style={{fontSize: '1.875rem', fontWeight: 'bold', margin: '0', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                                                        {selectedLanguage.name}
+                                                    </h2>
+                                                    <div style={{fontSize: '0.875rem', color: rgb(107 114 128)}}>
+                                                        Started: {new Date(selectedLanguage.createdAt).toLocaleDateString()}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem'}}>
+                                            <div style={{background: 'linear-gradient(to bottom right, rgb(239 246 255), rgb(219 234 254))', padding: '0.75rem', borderRadius: '0.75rem', textAlign: 'center'}}>
+                                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(59 130 246), marginBottom: '0.25rem'}}>
+                                                    {selectedLanguage.progress.wordsLearned}
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Words Learned</div>
+                                            </div>
+                                            <div style={{background: 'linear-gradient(to bottom right, rgb(220 252 231), rgb(187 247 208))', padding: '0.75rem', borderRadius: '0.75rem', textAlign: 'center'}}>
+                                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(34 197 94), marginBottom: '0.25rem'}}>
+                                                    {selectedLanguage.progress.sentencesPracticed}
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Sentences Practiced</div>
+                                            </div>
+                                            <div style={{background: 'linear-gradient(to bottom right, rgb(233 213 255), rgb(217 196 255))', padding: '0.75rem', borderRadius: '0.75rem', textAlign: 'center'}}>
+                                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(147 51 234), marginBottom: '0.25rem'}}>
+                                                    {selectedLanguage.progress.recordingsMade}
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Recordings Made</div>
+                                            </div>
+                                            <div style={{background: 'linear-gradient(to bottom right, rgb(254 243 199), rgb(252 211 77))', padding: '0.75rem', borderRadius: '0.75rem', textAlign: 'center'}}>
+                                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(217 119 6), marginBottom: '0.25rem'}}>
+                                                    0
+                                                </div>
+                                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Total Practice</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="glass-effect" style={{borderRadius: '1rem', padding: '3rem', textAlign: 'center'}}>
+                                    <Globe style={{width: '4rem', height: '4rem', color: rgb(209 213 219), margin: '0 auto 1rem'}} />
+                                    <h3 style={{fontSize: '1.25rem', fontWeight: 600, color: rgb(75 85 99), marginBottom: '0.5rem'}}>Select a Language</h3>
+                                    <p style={{color: rgb(107 114 128), maxWidth: '20rem', margin: '0 auto'}}>
+                                        Choose a language from the left to start tracking your progress
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {languages.length === 0 && !showAddLanguage && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '3rem', textAlign: 'center'}}>
+                            <Globe style={{width: '4rem', height: '4rem', color: rgb(209 213 219), margin: '0 auto 1rem'}} />
+                            <h3 style={{fontSize: '1.25rem', fontWeight: 600, color: rgb(75 85 99), marginBottom: '0.5rem'}}>Start Your Language Journey</h3>
+                            <p style={{color: rgb(107 114 128), marginBottom: '1rem'}}>Add your first language to begin tracking your learning progress</p>
+                            <button
+                                onClick={() => setShowAddLanguage(true)}
+                                className="btn-primary"
+                            >
+                                Add Your First Language
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function MathChallengeLog() {
+            const [challenges, setChallenges] = useLocalStorage('mathChallenges', []);
+            const [showAddChallenge, setShowAddChallenge] = useState(false);
+            const [newChallenge, setNewChallenge] = useState({
+                title: '',
+                type: 'puzzle',
+                difficulty: 'medium',
+                timeSpent: '',
+                solved: false,
+                notes: '',
+                date: new Date().toISOString().split('T')[0]
+            });
+
+            const addChallenge = () => {
+                if (newChallenge.title.trim()) {
+                    const challenge = {
+                        id: Date.now(),
+                        ...newChallenge,
+                        timeSpent: parseInt(newChallenge.timeSpent) || 0,
+                        createdAt: new Date().toISOString()
+                    };
+                    setChallenges([...challenges, challenge]);
+                    setNewChallenge({
+                        title: '',
+                        type: 'puzzle',
+                        difficulty: 'medium',
+                        timeSpent: '',
+                        solved: false,
+                        notes: '',
+                        date: new Date().toISOString().split('T')[0]
+                    });
+                    setShowAddChallenge(false);
+                }
+            };
+
+            const deleteChallenge = (challengeId) => {
+                setChallenges(challenges.filter(challenge => challenge.id !== challengeId));
+            };
+
+            const getDifficultyColor = (difficulty) => {
+                const colors = {
+                    easy: 'badge-success',
+                    medium: 'badge-warning',
+                    hard: 'badge-danger'
+                };
+                return colors[difficulty] || 'badge-primary';
+            };
+
+            const getTypeColor = (type) => {
+                const colors = {
+                    puzzle: 'badge-purple',
+                    problem: 'badge-info',
+                    competition: 'badge-warning',
+                    exercise: 'badge-primary'
+                };
+                return colors[type] || 'badge-primary';
+            };
+
+            const getStatistics = () => {
+                const solvedCount = challenges.filter(c => c.solved).length;
+                const totalTime = challenges.reduce((acc, c) => acc + c.timeSpent, 0);
+                const avgTime = solvedCount > 0 ? Math.round(totalTime / solvedCount) : 0;
+                
+                return {
+                    totalChallenges: challenges.length,
+                    solvedCount,
+                    totalTime,
+                    avgTime
+                };
+            };
+
+            const stats = getStatistics();
+
+            return (
+                <div style={{padding: '2rem 0', gap: '2rem', display: 'flex', flexDirection: 'column'}} className="fade-in">
+                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                        <div>
+                            <h1 style={{fontSize: '2.5rem', fontWeight: 'bold', margin: '0 0 0.5rem', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
+                                Math Challenge Log
+                            </h1>
+                            <p style={{color: rgb(75 85 99)}}>Track puzzles solved and concepts mastered</p>
+                        </div>
+                        <button
+                            onClick={() => setShowAddChallenge(true)}
+                            className="btn-primary"
+                            style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}
+                        >
+                            <Plus style={{width: '1.25rem', height: '1.25rem'}} />
+                            <span>Add Challenge</span>
+                        </button>
+                    </div>
+
+                    <div className="glass-effect" style={{borderRadius: '1rem', padding: '1.5rem'}}>
+                        <h3 style={{fontSize: '1.125rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1rem'}}>Your Progress</h3>
+                        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(8rem, 1fr))', gap: '1rem'}}>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(79 70 229), marginBottom: '0.25rem'}}>
+                                    {stats.totalChallenges}
+                                </div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Total Challenges</div>
+                            </div>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(34 197 94), marginBottom: '0.25rem'}}>
+                                    {stats.solvedCount}
+                                </div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Solved</div>
+                            </div>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(59 130 246), marginBottom: '0.25rem'}}>
+                                    {stats.totalTime}
+                                </div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Total Minutes</div>
+                            </div>
+                            <div style={{textAlign: 'center'}}>
+                                <div style={{fontSize: '1.5rem', fontWeight: 'bold', color: rgb(147 51 234), marginBottom: '0.25rem'}}>
+                                    {stats.avgTime}
+                                </div>
+                                <div style={{fontSize: '0.875rem', color: rgb(75 85 99)}}>Avg Time/Challenge</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {showAddChallenge && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '2rem'}} className="slide-in">
+                            <h3 style={{fontSize: '1.5rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '1.5rem'}}>Add New Challenge</h3>
+                            <div style={{display: 'flex', flexDirection: 'column', gap: '1.5rem'}}>
+                                <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem'}}>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Title *</label>
+                                        <input
+                                            type="text"
+                                            required
+                                            value={newChallenge.title}
+                                            onChange={(e) => setNewChallenge({ ...newChallenge, title: e.target.value })}
+                                            className="input-field"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Date</label>
+                                        <input
+                                            type="date"
+                                            value={newChallenge.date}
+                                            onChange={(e) => setNewChallenge({ ...newChallenge, date: e.target.value })}
+                                            className="input-field"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div style={{display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem'}}>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Type</label>
+                                        <select
+                                            value={newChallenge.type}
+                                            onChange={(e) => setNewChallenge({ ...newChallenge, type: e.target.value })}
+                                            className="select-field"
+                                        >
+                                            <option value="puzzle">Puzzle</option>
+                                            <option value="problem">Problem</option>
+                                            <option value="competition">Competition</option>
+                                            <option value="exercise">Exercise</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Difficulty</label>
+                                        <select
+                                            value={newChallenge.difficulty}
+                                            onChange={(e) => setNewChallenge({ ...newChallenge, difficulty: e.target.value })}
+                                            className="select-field"
+                                        >
+                                            <option value="easy">Easy</option>
+                                            <option value="medium">Medium</option>
+                                            <option value="hard">Hard</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Time Spent (minutes)</label>
+                                        <input
+                                            type="number"
+                                            value={newChallenge.timeSpent}
+                                            onChange={(e) => setNewChallenge({ ...newChallenge, timeSpent: e.target.value })}
+                                            className="input-field"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
+                                    <input
+                                        type="checkbox"
+                                        id="solved"
+                                        checked={newChallenge.solved}
+                                        onChange={(e) => setNewChallenge({ ...newChallenge, solved: e.target.checked })}
+                                        style={{width: '1rem', height: '1rem', color: rgb(79 70 229)}}
+                                    />
+                                    <label htmlFor="solved" style={{fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81)}}>
+                                        Solved
+                                    </label>
+                                </div>
+
+                                <div>
+                                    <label style={{display: 'block', fontSize: '0.875rem', fontWeight: 500, color: rgb(55 65 81), marginBottom: '0.5rem'}}>Notes</label>
+                                    <textarea
+                                        value={newChallenge.notes}
+                                        onChange={(e) => setNewChallenge({ ...newChallenge, notes: e.target.value })}
+                                        placeholder="Your approach, difficulties, insights..."
+                                        className="textarea-field"
+                                        rows="4"
+                                    />
+                                </div>
+
+                                <div style={{display: 'flex', gap: '0.75rem'}}>
+                                    <button onClick={addChallenge} className="btn-primary">Add Challenge</button>
+                                    <button onClick={() => setShowAddChallenge(false)} className="btn-secondary">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(20rem, 1fr))', gap: '1.5rem'}}>
+                        {challenges.slice(-10).reverse().map(challenge => (
+                            <div key={challenge.id} className="card card-hover">
+                                <div style={{padding: '1.5rem'}}>
+                                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem'}}>
+                                        <div style={{flex: 1}}>
+                                            <h4 style={{fontSize: '1.125rem', fontWeight: 600, color: rgb(17 24 39), marginBottom: '0.25rem'}}>{challenge.title}</h4>
+                                            <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem'}}>
+                                                <span className={`badge ${getTypeColor(challenge.type)}`}>
+                                                    {challenge.type}
+                                                </span>
+                                                <span className={`badge ${getDifficultyColor(challenge.difficulty)}`}>
+                                                    {challenge.difficulty}
+                                                </span>
+                                                {challenge.solved && (
+                                                    <span className="badge badge-success">
+                                                        ✓ Solved
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+                                        <button
+                                            onClick={() => deleteChallenge(challenge.id)}
+                                            style={{color: rgb(239 68 68)}}
+                                            className="hover:text-red-700"
+                                        >
+                                            <Trash2 style={{width: '1rem', height: '1rem'}} />
+                                        </button>
+                                    </div>
+                                    
+                                    <div style={{display: 'flex', alignItems: 'center', gap: '1rem', fontSize: '0.875rem', color: rgb(107 114 128), marginBottom: '0.5rem'}}>
+                                        <div style={{display: 'flex', alignItems: 'center', gap: '0.25rem'}}>
+                                            <Calendar style={{width: '1rem', height: '1rem'}} />
+                                            <span>{new Date(challenge.date).toLocaleDateString()}</span>
+                                        </div>
+                                        {challenge.timeSpent > 0 && (
+                                            <div style={{display: 'flex', alignItems: 'center', gap: '0.25rem'}}>
+                                                <Clock style={{width: '1rem', height: '1rem'}} />
+                                                <span>{challenge.timeSpent} min</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                    
+                                    {challenge.notes && (
+                                        <p style={{color: rgb(75 85 99), fontSize: '0.875rem'}}>{challenge.notes}</p>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {challenges.length === 0 && !showAddChallenge && (
+                        <div className="glass-effect" style={{borderRadius: '1rem', padding: '3rem', textAlign: 'center'}}>
+                            <Calculator style={{width: '3rem', height: '3rem', color: rgb(209 213 219), margin: '0 auto 1rem'}} />
+                            <h3 style={{fontSize: '1.25rem', fontWeight: 600, color: rgb(75 85 99), marginBottom: '0.5rem'}}>No challenges yet</h3>
+                            <p style={{color: rgb(107 114 128), marginBottom: '1rem'}}>Add your first math challenge to start tracking your progress!</p>
+                            <button
+                                onClick={() => setShowAddChallenge(true)}
+                                className="btn-primary"
+                            >
+                                Add Your First Challenge
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <BrowserRouter>
+                    <div style={{minHeight: '100vh'}}>
+                        <Navigation />
+                        <main style={{maxWidth: '80rem', margin: '0 auto', padding: '0 1rem'}}>
+                            <Routes>
+                                <Route path="/" element={<HomePage />} />
+                                <Route path="/subject-spotlight" element={<SubjectSpotlight />} />
+                                <Route path="/book-reviews" element={<BookReviewCollection />} />
+                                <Route path="/language-journal" element={<LanguageLearningJournal />} />
+                                <Route path="/math-challenges" element={<MathChallengeLog />} />
+                            </Routes>
+                        </main>
+                    </div>
+                </BrowserRouter>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
